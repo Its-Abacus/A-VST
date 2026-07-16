@@ -1,5 +1,5 @@
 #include "WavetableDisplay.h"
-#include "ClaudeVSTLookAndFeel.h"
+#include "AVSTLookAndFeel.h"
 
 WavetableDisplay::WavetableDisplay (juce::AudioProcessorValueTreeState& stateToUse,
                                      std::shared_ptr<const WavetableGenerator::MipmappedWavetable> tableSetToUse,
@@ -58,9 +58,9 @@ void WavetableDisplay::timerCallback()
 void WavetableDisplay::paint (juce::Graphics& g)
 {
     auto bounds = getLocalBounds().toFloat();
-    g.setColour (ClaudeVSTLookAndFeel::panelColour);
+    g.setColour (AVSTLookAndFeel::panelColour);
     g.fillRoundedRectangle (bounds, 4.0f);
-    g.setColour (ClaudeVSTLookAndFeel::accentColourDim);
+    g.setColour (AVSTLookAndFeel::accentColourDim);
     g.drawRoundedRectangle (bounds.reduced (0.5f), 4.0f, 1.0f);
 
     if (tableSet == nullptr || tableSet->tables.empty())
@@ -112,16 +112,16 @@ void WavetableDisplay::paint (juce::Graphics& g)
             path.lineTo (px, py);
     }
 
-    g.setColour (ClaudeVSTLookAndFeel::textColourDim.withAlpha (0.3f));
+    g.setColour (AVSTLookAndFeel::textColourDim.withAlpha (0.3f));
     g.drawHorizontalLine ((int) drawArea.getCentreY(), drawArea.getX(), drawArea.getRight());
 
-    g.setColour (ClaudeVSTLookAndFeel::accentColour);
+    g.setColour (AVSTLookAndFeel::accentColour);
     g.strokePath (path, juce::PathStrokeType (1.8f, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
 
     if (auto* choiceParam = dynamic_cast<juce::AudioParameterChoice*> (state.getParameter (waveSelectParamId)))
     {
         auto waveName = waveIndex < choiceParam->choices.size() ? choiceParam->choices[waveIndex] : juce::String();
-        g.setColour (ClaudeVSTLookAndFeel::textColourDim);
+        g.setColour (AVSTLookAndFeel::textColourDim);
         g.setFont (juce::Font (juce::FontOptions (11.0f)));
         g.drawText (waveName + " (click to change)", drawArea.removeFromBottom (14.0f),
                     juce::Justification::centredRight);

@@ -12,11 +12,11 @@
 #include "DSP/Effects/BitcrushEffect.h"
 #include "DSP/Modulation/CustomLfoShape.h"
 
-class ClaudeVSTAudioProcessor : public juce::AudioProcessor
+class AVSTAudioProcessor : public juce::AudioProcessor
 {
 public:
-    ClaudeVSTAudioProcessor();
-    ~ClaudeVSTAudioProcessor() override = default;
+    AVSTAudioProcessor();
+    ~AVSTAudioProcessor() override = default;
 
     void prepareToPlay (double sampleRate, int samplesPerBlock) override;
     void releaseResources() override;
@@ -113,5 +113,5 @@ private:
     void writeCustomLfoShapesToState (juce::ValueTree& stateToWrite) const;
     void readCustomLfoShapesFromState();
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (ClaudeVSTAudioProcessor)
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (AVSTAudioProcessor)
 };

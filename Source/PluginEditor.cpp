@@ -19,7 +19,7 @@ namespace
 // MainContent
 // ----------------------------------------------------------------------
 
-ClaudeVSTAudioProcessorEditor::MainContent::MainContent (ClaudeVSTAudioProcessor& processorToUse)
+AVSTAudioProcessorEditor::MainContent::MainContent (AVSTAudioProcessor& processorToUse)
 {
     auto& state = processorToUse.apvts;
 
@@ -157,7 +157,7 @@ ClaudeVSTAudioProcessorEditor::MainContent::MainContent (ClaudeVSTAudioProcessor
     setSize (contentWidth, totalHeight);
 }
 
-void ClaudeVSTAudioProcessorEditor::MainContent::resized()
+void AVSTAudioProcessorEditor::MainContent::resized()
 {
     auto width = getWidth();
     int y = panelSpacing;
@@ -170,7 +170,7 @@ void ClaudeVSTAudioProcessorEditor::MainContent::resized()
     }
 }
 
-std::vector<ControlRowHelpers::Row*> ClaudeVSTAudioProcessorEditor::MainContent::getAllRowPointers()
+std::vector<ControlRowHelpers::Row*> AVSTAudioProcessorEditor::MainContent::getAllRowPointers()
 {
     std::vector<ControlRowHelpers::Row*> result;
     for (auto& panel : panels)
@@ -183,7 +183,7 @@ std::vector<ControlRowHelpers::Row*> ClaudeVSTAudioProcessorEditor::MainContent:
 // EffectsSidebar
 // ----------------------------------------------------------------------
 
-ClaudeVSTAudioProcessorEditor::EffectsSidebar::EffectsSidebar (ClaudeVSTAudioProcessor& processorToUse)
+AVSTAudioProcessorEditor::EffectsSidebar::EffectsSidebar (AVSTAudioProcessor& processorToUse)
 {
     auto& state = processorToUse.apvts;
 
@@ -256,7 +256,7 @@ ClaudeVSTAudioProcessorEditor::EffectsSidebar::EffectsSidebar (ClaudeVSTAudioPro
     setSize (sidebarWidth, totalHeight);
 }
 
-void ClaudeVSTAudioProcessorEditor::EffectsSidebar::resized()
+void AVSTAudioProcessorEditor::EffectsSidebar::resized()
 {
     auto width = getWidth();
     int y = panelSpacing;
@@ -269,7 +269,7 @@ void ClaudeVSTAudioProcessorEditor::EffectsSidebar::resized()
     }
 }
 
-std::vector<ControlRowHelpers::Row*> ClaudeVSTAudioProcessorEditor::EffectsSidebar::getAllRowPointers()
+std::vector<ControlRowHelpers::Row*> AVSTAudioProcessorEditor::EffectsSidebar::getAllRowPointers()
 {
     std::vector<ControlRowHelpers::Row*> result;
     for (auto& panel : panels)
@@ -279,10 +279,10 @@ std::vector<ControlRowHelpers::Row*> ClaudeVSTAudioProcessorEditor::EffectsSideb
 }
 
 // ----------------------------------------------------------------------
-// ClaudeVSTAudioProcessorEditor
+// AVSTAudioProcessorEditor
 // ----------------------------------------------------------------------
 
-ClaudeVSTAudioProcessorEditor::ClaudeVSTAudioProcessorEditor (ClaudeVSTAudioProcessor& p)
+AVSTAudioProcessorEditor::AVSTAudioProcessorEditor (AVSTAudioProcessor& p)
     : AudioProcessorEditor (&p),
       processorRef (p),
       presetBar (p),
@@ -312,12 +312,12 @@ ClaudeVSTAudioProcessorEditor::ClaudeVSTAudioProcessorEditor (ClaudeVSTAudioProc
     startTimerHz (5);
 }
 
-ClaudeVSTAudioProcessorEditor::~ClaudeVSTAudioProcessorEditor()
+AVSTAudioProcessorEditor::~AVSTAudioProcessorEditor()
 {
     setLookAndFeel (nullptr);
 }
 
-void ClaudeVSTAudioProcessorEditor::timerCallback()
+void AVSTAudioProcessorEditor::timerCallback()
 {
     auto rows = content.getAllRowPointers();
     auto sidebarRows = sidebar.getAllRowPointers();
@@ -325,12 +325,12 @@ void ClaudeVSTAudioProcessorEditor::timerCallback()
     ControlRowHelpers::updateModTargets (processorRef.apvts, rows);
 }
 
-void ClaudeVSTAudioProcessorEditor::paint (juce::Graphics& g)
+void AVSTAudioProcessorEditor::paint (juce::Graphics& g)
 {
-    g.fillAll (ClaudeVSTLookAndFeel::backgroundColour);
+    g.fillAll (AVSTLookAndFeel::backgroundColour);
 }
 
-void ClaudeVSTAudioProcessorEditor::resized()
+void AVSTAudioProcessorEditor::resized()
 {
     auto area = getLocalBounds();
     presetBar.setBounds (area.removeFromTop (presetBarHeight));

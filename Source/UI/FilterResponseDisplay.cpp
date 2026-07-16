@@ -1,5 +1,5 @@
 #include "FilterResponseDisplay.h"
-#include "ClaudeVSTLookAndFeel.h"
+#include "AVSTLookAndFeel.h"
 #include "../DSP/Filter/SynthFilter.h"
 #include <cmath>
 
@@ -105,9 +105,9 @@ void FilterResponseDisplay::timerCallback()
 void FilterResponseDisplay::paint (juce::Graphics& g)
 {
     auto bounds = getLocalBounds().toFloat();
-    g.setColour (ClaudeVSTLookAndFeel::panelColour);
+    g.setColour (AVSTLookAndFeel::panelColour);
     g.fillRoundedRectangle (bounds, 4.0f);
-    g.setColour (ClaudeVSTLookAndFeel::accentColourDim);
+    g.setColour (AVSTLookAndFeel::accentColourDim);
     g.drawRoundedRectangle (bounds.reduced (0.5f), 4.0f, 1.0f);
 
     auto* typeParam = state.getRawParameterValue (typeId);
@@ -149,9 +149,9 @@ void FilterResponseDisplay::paint (juce::Graphics& g)
     fillPath.lineTo (drawArea.getRight(), drawArea.getBottom());
     fillPath.lineTo (drawArea.getX(), drawArea.getBottom());
     fillPath.closeSubPath();
-    g.setColour (ClaudeVSTLookAndFeel::accentColour.withAlpha (0.2f));
+    g.setColour (AVSTLookAndFeel::accentColour.withAlpha (0.2f));
     g.fillPath (fillPath);
 
-    g.setColour (ClaudeVSTLookAndFeel::accentColour);
+    g.setColour (AVSTLookAndFeel::accentColour);
     g.strokePath (path, juce::PathStrokeType (1.8f, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
 }

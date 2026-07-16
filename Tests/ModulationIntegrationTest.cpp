@@ -9,7 +9,7 @@ namespace
     // Renders a single held note and returns the RMS of each
     // chunkSamples-sized chunk, skipping the first skipSeconds to avoid
     // measuring the attack transient.
-    std::vector<float> renderChunkRmsSeries (ClaudeVSTAudioProcessor& processor, double sampleRate, int blockSize,
+    std::vector<float> renderChunkRmsSeries (AVSTAudioProcessor& processor, double sampleRate, int blockSize,
                                               int chunkSamples, double totalSeconds, double skipSeconds)
     {
         juce::AudioBuffer<float> buffer (2, blockSize);
@@ -98,13 +98,13 @@ public:
             expect (wobbleIndex >= 0);
             expect (initIndex >= 0);
 
-            ClaudeVSTAudioProcessor wobbleProcessor;
+            AVSTAudioProcessor wobbleProcessor;
             wobbleProcessor.setPlayConfigDetails (0, 2, sampleRate, blockSize);
             wobbleProcessor.prepareToPlay (sampleRate, blockSize);
             wobbleProcessor.setCurrentProgram (wobbleIndex);
             auto wobbleRms = renderChunkRmsSeries (wobbleProcessor, sampleRate, blockSize, 512, 1.0, 0.05);
 
-            ClaudeVSTAudioProcessor initProcessor;
+            AVSTAudioProcessor initProcessor;
             initProcessor.setPlayConfigDetails (0, 2, sampleRate, blockSize);
             initProcessor.prepareToPlay (sampleRate, blockSize);
             initProcessor.setCurrentProgram (initIndex);

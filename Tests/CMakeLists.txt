@@ -1,7 +1,7 @@
-juce_add_console_app(ClaudeVSTTests
-    PRODUCT_NAME "ClaudeVSTTests")
+juce_add_console_app(A-VSTTests
+    PRODUCT_NAME "A-VSTTests")
 
-target_sources(ClaudeVSTTests PRIVATE
+target_sources(A-VSTTests PRIVATE
     TestMain.cpp
     WavetableGeneratorTests.cpp
     PluginProcessorSmokeTest.cpp
@@ -18,22 +18,22 @@ target_sources(ClaudeVSTTests PRIVATE
     PresetsCategoryTests.cpp
     RandomizeTests.cpp)
 
-target_include_directories(ClaudeVSTTests PRIVATE ../Source)
+target_include_directories(A-VSTTests PRIVATE ../Source)
 
-target_compile_definitions(ClaudeVSTTests PRIVATE
+target_compile_definitions(A-VSTTests PRIVATE
     JUCE_WEB_BROWSER=0
     JUCE_USE_CURL=0
     JUCE_STANDALONE_APPLICATION=1)
 
 # Link against the plugin's own "shared code" static library (built by
-# juce_add_plugin as the ClaudeVST target) rather than recompiling
+# juce_add_plugin as the A-VST target) rather than recompiling
 # PluginProcessor.cpp etc. here - that reuses the exact object code the real
 # plugin ships, complete with the JucePlugin_* defines it needs, and avoids
 # duplicate-symbol clashes with WavetableGenerator.cpp/PluginProcessor.cpp
 # already compiled into that library.
-target_link_libraries(ClaudeVSTTests
+target_link_libraries(A-VSTTests
     PRIVATE
-        ClaudeVST
+        A-VST
         juce::juce_core
         juce::juce_audio_basics
         juce::juce_audio_processors

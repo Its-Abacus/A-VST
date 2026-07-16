@@ -6,7 +6,7 @@
 
 // A user-drawn LFO shape: a fixed number of points spanning one cycle
 // (bipolar, -1..1), read back with linear interpolation. One instance is
-// owned by ClaudeVSTAudioProcessor per LFO slot and shared by every voice's
+// owned by AVSTAudioProcessor per LFO slot and shared by every voice's
 // LFO for that slot (drawing is a global edit, not per-voice/per-note).
 //
 // Points are individually atomic rather than guarded by a lock: the UI

@@ -27,7 +27,7 @@ class ComputerKeyboardBar : public juce::Component,
                              private juce::Timer
 {
 public:
-    explicit ComputerKeyboardBar (ClaudeVSTAudioProcessor& processorToUse);
+    explicit ComputerKeyboardBar (AVSTAudioProcessor& processorToUse);
     ~ComputerKeyboardBar() override;
 
     void paint (juce::Graphics& g) override;
@@ -40,7 +40,7 @@ private:
     void shiftOctave (int direction) noexcept;
     void allNotesOff() noexcept;
 
-    ClaudeVSTAudioProcessor& processorRef;
+    AVSTAudioProcessor& processorRef;
     int baseNote = 43;   // 'Z' key - chosen so 'Q' (offset 17) lands on MIDI 60, middle C
     std::array<bool, 33> keyWasDown {};
     bool pageUpWasDown = false, pageDownWasDown = false;

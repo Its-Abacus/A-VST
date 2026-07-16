@@ -1,5 +1,5 @@
 #include "LFODisplay.h"
-#include "ClaudeVSTLookAndFeel.h"
+#include "AVSTLookAndFeel.h"
 #include <cmath>
 
 namespace
@@ -139,9 +139,9 @@ void LFODisplay::mouseDoubleClick (const juce::MouseEvent&)
 void LFODisplay::paint (juce::Graphics& g)
 {
     auto bounds = getLocalBounds().toFloat();
-    g.setColour (ClaudeVSTLookAndFeel::panelColour);
+    g.setColour (AVSTLookAndFeel::panelColour);
     g.fillRoundedRectangle (bounds, 4.0f);
-    g.setColour (ClaudeVSTLookAndFeel::accentColourDim);
+    g.setColour (AVSTLookAndFeel::accentColourDim);
     g.drawRoundedRectangle (bounds.reduced (0.5f), 4.0f, 1.0f);
 
     auto* param = state.getRawParameterValue (shapeId);
@@ -176,15 +176,15 @@ void LFODisplay::paint (juce::Graphics& g)
             path.lineTo (px, py);
     }
 
-    g.setColour (ClaudeVSTLookAndFeel::textColourDim.withAlpha (0.3f));
+    g.setColour (AVSTLookAndFeel::textColourDim.withAlpha (0.3f));
     g.drawHorizontalLine ((int) drawArea.getCentreY(), drawArea.getX(), drawArea.getRight());
 
-    g.setColour (ClaudeVSTLookAndFeel::accentColour);
+    g.setColour (AVSTLookAndFeel::accentColour);
     g.strokePath (path, juce::PathStrokeType (1.8f, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
 
     if (isCustom)
     {
-        g.setColour (ClaudeVSTLookAndFeel::textColourDim);
+        g.setColour (AVSTLookAndFeel::textColourDim);
         g.setFont (juce::Font (juce::FontOptions (10.0f)));
         g.drawText ("drag to draw, double-click to reset", drawArea.removeFromBottom (13.0f),
                     juce::Justification::centredRight);

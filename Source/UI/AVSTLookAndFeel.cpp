@@ -1,16 +1,16 @@
-#include "ClaudeVSTLookAndFeel.h"
+#include "AVSTLookAndFeel.h"
 #include "ControlRowHelpers.h"
 
-const juce::Colour ClaudeVSTLookAndFeel::backgroundColour  { 0xff17171c };
-const juce::Colour ClaudeVSTLookAndFeel::panelColour       { 0xff222229 };
-const juce::Colour ClaudeVSTLookAndFeel::panelColourLight  { 0xff2f2f38 };
-const juce::Colour ClaudeVSTLookAndFeel::accentColour      { 0xffb659ff };
-const juce::Colour ClaudeVSTLookAndFeel::accentColourDim   { 0xff6a5080 };
-const juce::Colour ClaudeVSTLookAndFeel::modRingColour     { 0xff4cd9ff };
-const juce::Colour ClaudeVSTLookAndFeel::textColour        { 0xffe8e8f0 };
-const juce::Colour ClaudeVSTLookAndFeel::textColourDim     { 0xff8a8a96 };
+const juce::Colour AVSTLookAndFeel::backgroundColour  { 0xff17171c };
+const juce::Colour AVSTLookAndFeel::panelColour       { 0xff222229 };
+const juce::Colour AVSTLookAndFeel::panelColourLight  { 0xff2f2f38 };
+const juce::Colour AVSTLookAndFeel::accentColour      { 0xffb659ff };
+const juce::Colour AVSTLookAndFeel::accentColourDim   { 0xff6a5080 };
+const juce::Colour AVSTLookAndFeel::modRingColour     { 0xff4cd9ff };
+const juce::Colour AVSTLookAndFeel::textColour        { 0xffe8e8f0 };
+const juce::Colour AVSTLookAndFeel::textColourDim     { 0xff8a8a96 };
 
-ClaudeVSTLookAndFeel::ClaudeVSTLookAndFeel()
+AVSTLookAndFeel::AVSTLookAndFeel()
 {
     setColour (juce::ResizableWindow::backgroundColourId, backgroundColour);
 
@@ -41,7 +41,7 @@ ClaudeVSTLookAndFeel::ClaudeVSTLookAndFeel()
     setColour (juce::ScrollBar::thumbColourId, accentColourDim);
 }
 
-void ClaudeVSTLookAndFeel::drawRotarySlider (juce::Graphics& g, int x, int y, int width, int height,
+void AVSTLookAndFeel::drawRotarySlider (juce::Graphics& g, int x, int y, int width, int height,
                                               float sliderPos, float rotaryStartAngle, float rotaryEndAngle,
                                               juce::Slider& slider)
 {
@@ -94,7 +94,7 @@ void ClaudeVSTLookAndFeel::drawRotarySlider (juce::Graphics& g, int x, int y, in
     }
 }
 
-void ClaudeVSTLookAndFeel::drawToggleButton (juce::Graphics& g, juce::ToggleButton& button,
+void AVSTLookAndFeel::drawToggleButton (juce::Graphics& g, juce::ToggleButton& button,
                                               bool shouldDrawButtonAsHighlighted, bool)
 {
     auto bounds = button.getLocalBounds().toFloat();
@@ -115,7 +115,7 @@ void ClaudeVSTLookAndFeel::drawToggleButton (juce::Graphics& g, juce::ToggleButt
     }
 }
 
-void ClaudeVSTLookAndFeel::drawComboBox (juce::Graphics& g, int width, int height, bool,
+void AVSTLookAndFeel::drawComboBox (juce::Graphics& g, int width, int height, bool,
                                           int, int, int, int, juce::ComboBox&)
 {
     auto bounds = juce::Rectangle<float> (0.0f, 0.0f, (float) width, (float) height).reduced (1.0f);
@@ -133,7 +133,7 @@ void ClaudeVSTLookAndFeel::drawComboBox (juce::Graphics& g, int width, int heigh
     g.strokePath (arrow, juce::PathStrokeType (1.5f, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
 }
 
-void ClaudeVSTLookAndFeel::drawButtonBackground (juce::Graphics& g, juce::Button& button, const juce::Colour&,
+void AVSTLookAndFeel::drawButtonBackground (juce::Graphics& g, juce::Button& button, const juce::Colour&,
                                                   bool shouldDrawButtonAsHighlighted, bool shouldDrawButtonAsDown)
 {
     auto bounds = button.getLocalBounds().toFloat().reduced (1.0f);

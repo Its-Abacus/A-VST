@@ -1,5 +1,5 @@
 #include "ComputerKeyboardBar.h"
-#include "UI/ClaudeVSTLookAndFeel.h"
+#include "UI/AVSTLookAndFeel.h"
 
 const std::array<ComputerKeyboardBar::KeyMapping, 33>& ComputerKeyboardBar::getKeyMap()
 {
@@ -26,7 +26,7 @@ const std::array<ComputerKeyboardBar::KeyMapping, 33>& ComputerKeyboardBar::getK
     return map;
 }
 
-ComputerKeyboardBar::ComputerKeyboardBar (ClaudeVSTAudioProcessor& processorToUse)
+ComputerKeyboardBar::ComputerKeyboardBar (AVSTAudioProcessor& processorToUse)
     : processorRef (processorToUse)
 {
     startTimerHz (100);
@@ -39,14 +39,14 @@ ComputerKeyboardBar::~ComputerKeyboardBar()
 
 void ComputerKeyboardBar::paint (juce::Graphics& g)
 {
-    g.fillAll (ClaudeVSTLookAndFeel::panelColour);
+    g.fillAll (AVSTLookAndFeel::panelColour);
 
     auto middleCNote = baseNote + 17;   // 'Q' key
     auto octaveNumber = middleCNote / 12 - 1;   // MIDI 60 -> octave 4, standard convention
     juce::String status = "Computer keyboard: ON - white Z..P, black S D G H K L / 2 3 5 6 7 9 0 - "
                            "Q = middle C, Octave " + juce::String (octaveNumber) + " (Page Up/Down)";
 
-    g.setColour (ClaudeVSTLookAndFeel::accentColour);
+    g.setColour (AVSTLookAndFeel::accentColour);
     g.setFont (juce::Font (juce::FontOptions (13.0f)));
     g.drawText (status, getLocalBounds().reduced (8, 0), juce::Justification::centredLeft);
 }

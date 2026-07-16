@@ -1,5 +1,5 @@
 #include "SectionPanel.h"
-#include "ClaudeVSTLookAndFeel.h"
+#include "AVSTLookAndFeel.h"
 
 SectionPanel::SectionPanel (juce::AudioProcessorValueTreeState& stateToUse, juce::String titleToUse)
     : state (stateToUse), title (std::move (titleToUse))
@@ -54,12 +54,12 @@ std::vector<ControlRowHelpers::Row*> SectionPanel::getAllRowPointers()
 void SectionPanel::paint (juce::Graphics& g)
 {
     auto bounds = getLocalBounds().toFloat();
-    g.setColour (ClaudeVSTLookAndFeel::panelColour);
+    g.setColour (AVSTLookAndFeel::panelColour);
     g.fillRoundedRectangle (bounds, 6.0f);
-    g.setColour (ClaudeVSTLookAndFeel::panelColourLight);
+    g.setColour (AVSTLookAndFeel::panelColourLight);
     g.drawRoundedRectangle (bounds.reduced (0.5f), 6.0f, 1.0f);
 
-    g.setColour (ClaudeVSTLookAndFeel::accentColour);
+    g.setColour (AVSTLookAndFeel::accentColour);
     g.setFont (juce::Font (juce::FontOptions (13.0f)).boldened());
     g.drawText (title, bounds.reduced (10.0f, 2.0f).removeFromTop ((float) titleHeight),
                 juce::Justification::centredLeft);

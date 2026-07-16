@@ -21,7 +21,7 @@ namespace
 
     juce::AudioBuffer<float> renderOscASteadyState (double sampleRate, int blockSize, int waveSelect, float filterCutoff)
     {
-        ClaudeVSTAudioProcessor processor;
+        AVSTAudioProcessor processor;
         processor.setPlayConfigDetails (0, 2, sampleRate, blockSize);
         processor.prepareToPlay (sampleRate, blockSize);
 

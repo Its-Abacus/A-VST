@@ -1,10 +1,10 @@
-# ClaudeVST
+# A-VST
 
 A wavetable synth plugin built with [JUCE](https://juce.com), aimed at cutting-edge EDM / bass / dubstep sound design rather than melodic or acoustic sounds — think aggressive wavetable morphing, wobbling filters, waveshaping distortion, and a UI that borrows Serum's layout without Serum's guts.
 
 Ships as **AU** (macOS) and **VST3** + standalone app (macOS and Windows).
 
-![ClaudeVST main UI](docs/screenshots/main-ui.png)
+![A-VST main UI](docs/screenshots/main-ui.png)
 
 ## Features
 
@@ -66,17 +66,17 @@ git submodule update --init --recursive
 
 This builds JUCE 8.0.14 (pinned via the `JUCE` submodule) plus the plugin. Build artifacts land in:
 
-- `build/ClaudeVST_artefacts/Release/Standalone/ClaudeVST.app` (`ClaudeVST.exe` on Windows)
-- `build/ClaudeVST_artefacts/Release/VST3/ClaudeVST.vst3`
-- `build/ClaudeVST_artefacts/Release/AU/ClaudeVST.component` (macOS only)
+- `build/A-VST_artefacts/Release/Standalone/A-VST.app` (`A-VST.exe` on Windows)
+- `build/A-VST_artefacts/Release/VST3/A-VST.vst3`
+- `build/A-VST_artefacts/Release/AU/A-VST.component` (macOS only)
 
 `COPY_PLUGIN_AFTER_BUILD` is enabled, so the VST3 (and AU, on macOS) are also installed straight into the OS's standard plugin folder (`~/Library/Audio/Plug-Ins/` on macOS, `%COMMONPROGRAMFILES%\VST3` on Windows) for any DAW to pick up on its next rescan.
 
 ### Running the tests
 
 ```bash
-cmake --build build --config Release --target ClaudeVSTTests
-./build/Tests/ClaudeVSTTests_artefacts/Release/ClaudeVSTTests
+cmake --build build --config Release --target A-VSTTests
+./build/Tests/A-VSTTests_artefacts/Release/A-VSTTests
 ```
 
 ### Validating the AU (macOS only)
@@ -120,7 +120,7 @@ Route modulation via the four mod slots: pick a **Source** (LFO 1/2, Mod Envelop
 
 ![Preset browser dropdown](docs/screenshots/preset-dropdown.png)
 
-The preset bar's dropdown groups everything by category (Bass, Lead, Pad, Pluck, Synth, FX), with your own saved presets listed separately at the bottom under "User". Use `<` / `>` to step through presets, **Save** to name and store the current patch to disk (`~/Library/ClaudeVST/Presets/`), and **Rand** to roll a completely fresh random patch — oscillators, filter, envelopes, LFOs, mod routing, and effects all get randomized at once, with a few light guardrails so results stay generally usable (oscillator levels stay audible, effects aren't all switched on simultaneously, LFOs never land on your drawn Custom shape by chance).
+The preset bar's dropdown groups everything by category (Bass, Lead, Pad, Pluck, Synth, FX), with your own saved presets listed separately at the bottom under "User". Use `<` / `>` to step through presets, **Save** to name and store the current patch to disk (`~/Library/A-VST/Presets/`), and **Rand** to roll a completely fresh random patch — oscillators, filter, envelopes, LFOs, mod routing, and effects all get randomized at once, with a few light guardrails so results stay generally usable (oscillator levels stay audible, effects aren't all switched on simultaneously, LFOs never land on your drawn Custom shape by chance).
 
 ## Project structure
 

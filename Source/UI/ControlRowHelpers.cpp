@@ -62,7 +62,7 @@ namespace ControlRowHelpers
         parent.addAndMakeVisible (*toggle);
         lc->buttonAttachment = std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment> (state, paramId, *toggle);
 
-        // The toggle draws its own label text (see ClaudeVSTLookAndFeel::drawToggleButton),
+        // The toggle draws its own label text (see AVSTLookAndFeel::drawToggleButton),
         // so the separate label stays empty and just reserves layout space for alignment
         // with slider/combo columns in the same row.
         lc->control = std::move (toggle);

@@ -9,7 +9,7 @@
 #include <algorithm>
 #include <cmath>
 
-ClaudeVSTAudioProcessor::ClaudeVSTAudioProcessor()
+AVSTAudioProcessor::AVSTAudioProcessor()
     : AudioProcessor (BusesProperties().withOutput ("Output", juce::AudioChannelSet::stereo(), true)),
       apvts (*this, nullptr, "PARAMETERS", ParameterLayout::create()),
       waveTableSet (WavetableGenerator::generateAll())
@@ -25,7 +25,7 @@ ClaudeVSTAudioProcessor::ClaudeVSTAudioProcessor()
     setCurrentProgram (0);
 }
 
-void ClaudeVSTAudioProcessor::prepareToPlay (double sampleRate, int samplesPerBlock)
+void AVSTAudioProcessor::prepareToPlay (double sampleRate, int samplesPerBlock)
 {
     synth.setCurrentPlaybackSampleRate (sampleRate);
 
@@ -46,15 +46,15 @@ void ClaudeVSTAudioProcessor::prepareToPlay (double sampleRate, int samplesPerBl
     setLatencySamples ((int) std::ceil (distortion.getLatencySamples()));
 }
 
-void ClaudeVSTAudioProcessor::releaseResources() {}
+void AVSTAudioProcessor::releaseResources() {}
 
-bool ClaudeVSTAudioProcessor::isBusesLayoutSupported (const BusesLayout& layouts) const
+bool AVSTAudioProcessor::isBusesLayoutSupported (const BusesLayout& layouts) const
 {
     return layouts.getMainOutputChannelSet() == juce::AudioChannelSet::mono()
         || layouts.getMainOutputChannelSet() == juce::AudioChannelSet::stereo();
 }
 
-void ClaudeVSTAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midiMessages)
+void AVSTAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midiMessages)
 {
     juce::ScopedNoDenormals noDenormals;
     buffer.clear();
@@ -123,25 +123,25 @@ void ClaudeVSTAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, ju
     bitcrush.process (buffer);
 }
 
-juce::AudioProcessorEditor* ClaudeVSTAudioProcessor::createEditor()
+juce::AudioProcessorEditor* AVSTAudioProcessor::createEditor()
 {
-    return new ClaudeVSTAudioProcessorEditor (*this);
+    return new AVSTAudioProcessorEditor (*this);
 }
 
-bool ClaudeVSTAudioProcessor::hasEditor() const { return true; }
+bool AVSTAudioProcessor::hasEditor() const { return true; }
 
-const juce::String ClaudeVSTAudioProcessor::getName() const { return JucePlugin_Name; }
+const juce::String AVSTAudioProcessor::getName() const { return JucePlugin_Name; }
 
-bool ClaudeVSTAudioProcessor::acceptsMidi() const { return true; }
-bool ClaudeVSTAudioProcessor::producesMidi() const { return false; }
-bool ClaudeVSTAudioProcessor::isMidiEffect() const { return false; }
-double ClaudeVSTAudioProcessor::getTailLengthSeconds() const { return 0.0; }
+bool AVSTAudioProcessor::acceptsMidi() const { return true; }
+bool AVSTAudioProcessor::producesMidi() const { return false; }
+bool AVSTAudioProcessor::isMidiEffect() const { return false; }
+double AVSTAudioProcessor::getTailLengthSeconds() const { return 0.0; }
 
-int ClaudeVSTAudioProcessor::getNumPrograms() { return (int) Presets::getFactoryPresets().size() + (int) userPresetNames.size(); }
-int ClaudeVSTAudioProcessor::getCurrentProgram() { return currentProgramIndex; }
-int ClaudeVSTAudioProcessor::getNumFactoryPresets() const noexcept { return (int) Presets::getFactoryPresets().size(); }
+int AVSTAudioProcessor::getNumPrograms() { return (int) Presets::getFactoryPresets().size() + (int) userPresetNames.size(); }
+int AVSTAudioProcessor::getCurrentProgram() { return currentProgramIndex; }
+int AVSTAudioProcessor::getNumFactoryPresets() const noexcept { return (int) Presets::getFactoryPresets().size(); }
 
-void ClaudeVSTAudioProcessor::setCurrentProgram (int index)
+void AVSTAudioProcessor::setCurrentProgram (int index)
 {
     const auto& presets = Presets::getFactoryPresets();
 
@@ -272,7 +272,7 @@ void ClaudeVSTAudioProcessor::setCurrentProgram (int index)
     setParam (ParameterIDs::bitcrushMix,          preset.bitcrush.mix);
 }
 
-const juce::String ClaudeVSTAudioProcessor::getProgramName (int index)
+const juce::String AVSTAudioProcessor::getProgramName (int index)
 {
     const auto& presets = Presets::getFactoryPresets();
     if (juce::isPositiveAndBelow (index, (int) presets.size()))
@@ -285,17 +285,17 @@ const juce::String ClaudeVSTAudioProcessor::getProgramName (int index)
     return {};
 }
 
-void ClaudeVSTAudioProcessor::changeProgramName (int, const juce::String&) {}
+void AVSTAudioProcessor::changeProgramName (int, const juce::String&) {}
 
-juce::File ClaudeVSTAudioProcessor::getUserPresetsDirectory()
+juce::File AVSTAudioProcessor::getUserPresetsDirectory()
 {
     auto dir = juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory)
-                   .getChildFile ("ClaudeVST").getChildFile ("Presets");
+                   .getChildFile ("A-VST").getChildFile ("Presets");
     dir.createDirectory();
     return dir;
 }
 
-void ClaudeVSTAudioProcessor::refreshUserPresets()
+void AVSTAudioProcessor::refreshUserPresets()
 {
     userPresetFiles.clear();
     userPresetNames.clear();
@@ -313,7 +313,7 @@ void ClaudeVSTAudioProcessor::refreshUserPresets()
         userPresetNames.push_back (file.getFileNameWithoutExtension());
 }
 
-void ClaudeVSTAudioProcessor::savePresetAs (const juce::String& name)
+void AVSTAudioProcessor::savePresetAs (const juce::String& name)
 {
     auto safeName = juce::File::createLegalFileName (name.isNotEmpty() ? name : "Untitled");
     auto file = getUserPresetsDirectory().getChildFile (safeName + ".xml");
@@ -336,7 +336,7 @@ void ClaudeVSTAudioProcessor::savePresetAs (const juce::String& name)
     }
 }
 
-void ClaudeVSTAudioProcessor::getStateInformation (juce::MemoryBlock& destData)
+void AVSTAudioProcessor::getStateInformation (juce::MemoryBlock& destData)
 {
     auto state = apvts.copyState();
     writeCustomLfoShapesToState (state);
@@ -344,7 +344,7 @@ void ClaudeVSTAudioProcessor::getStateInformation (juce::MemoryBlock& destData)
     copyXmlToBinary (*xml, destData);
 }
 
-void ClaudeVSTAudioProcessor::setStateInformation (const void* data, int sizeInBytes)
+void AVSTAudioProcessor::setStateInformation (const void* data, int sizeInBytes)
 {
     std::unique_ptr<juce::XmlElement> xml (getXmlFromBinary (data, sizeInBytes));
     if (xml != nullptr && xml->hasTagName (apvts.state.getType()))
@@ -354,7 +354,7 @@ void ClaudeVSTAudioProcessor::setStateInformation (const void* data, int sizeInB
     }
 }
 
-void ClaudeVSTAudioProcessor::randomizeAllParameters()
+void AVSTAudioProcessor::randomizeAllParameters()
 {
     auto& rng = juce::Random::getSystemRandom();
 
@@ -485,13 +485,13 @@ void ClaudeVSTAudioProcessor::randomizeAllParameters()
         { ParameterIDs::bitcrushDepth, ParameterIDs::bitcrushRateReduction, ParameterIDs::bitcrushMix });
 }
 
-void ClaudeVSTAudioProcessor::writeCustomLfoShapesToState (juce::ValueTree& stateToWrite) const
+void AVSTAudioProcessor::writeCustomLfoShapesToState (juce::ValueTree& stateToWrite) const
 {
     stateToWrite.setProperty ("customLfo1Shape", customLfo1Shape.toCsv(), nullptr);
     stateToWrite.setProperty ("customLfo2Shape", customLfo2Shape.toCsv(), nullptr);
 }
 
-void ClaudeVSTAudioProcessor::readCustomLfoShapesFromState()
+void AVSTAudioProcessor::readCustomLfoShapesFromState()
 {
     customLfo1Shape.fromCsv (apvts.state.getProperty ("customLfo1Shape").toString());
     customLfo2Shape.fromCsv (apvts.state.getProperty ("customLfo2Shape").toString());
@@ -499,5 +499,5 @@ void ClaudeVSTAudioProcessor::readCustomLfoShapesFromState()
 
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()
 {
-    return new ClaudeVSTAudioProcessor();
+    return new AVSTAudioProcessor();
 }

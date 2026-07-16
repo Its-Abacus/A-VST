@@ -5,7 +5,7 @@
 #include <vector>
 #include "PluginProcessor.h"
 #include "ComputerKeyboardBar.h"
-#include "UI/ClaudeVSTLookAndFeel.h"
+#include "UI/AVSTLookAndFeel.h"
 #include "UI/SectionPanel.h"
 #include "UI/PresetBar.h"
 
@@ -24,12 +24,12 @@
 //    the ring indicator that *is* implemented).
 //  - Wavetable/LFO displays reflect the raw parameter value, not the
 //    per-voice value after mod-matrix modulation (see WavetableDisplay.h).
-class ClaudeVSTAudioProcessorEditor : public juce::AudioProcessorEditor,
+class AVSTAudioProcessorEditor : public juce::AudioProcessorEditor,
                                        private juce::Timer
 {
 public:
-    explicit ClaudeVSTAudioProcessorEditor (ClaudeVSTAudioProcessor&);
-    ~ClaudeVSTAudioProcessorEditor() override;
+    explicit AVSTAudioProcessorEditor (AVSTAudioProcessor&);
+    ~AVSTAudioProcessorEditor() override;
 
     void paint (juce::Graphics&) override;
     void resized() override;
@@ -42,7 +42,7 @@ private:
     class MainContent : public juce::Component
     {
     public:
-        explicit MainContent (ClaudeVSTAudioProcessor& processorToUse);
+        explicit MainContent (AVSTAudioProcessor& processorToUse);
         void resized() override;
 
         std::vector<ControlRowHelpers::Row*> getAllRowPointers();
@@ -58,7 +58,7 @@ private:
     class EffectsSidebar : public juce::Component
     {
     public:
-        explicit EffectsSidebar (ClaudeVSTAudioProcessor& processorToUse);
+        explicit EffectsSidebar (AVSTAudioProcessor& processorToUse);
         void resized() override;
 
         std::vector<ControlRowHelpers::Row*> getAllRowPointers();
@@ -69,8 +69,8 @@ private:
         JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (EffectsSidebar)
     };
 
-    ClaudeVSTLookAndFeel lookAndFeel;
-    ClaudeVSTAudioProcessor& processorRef;
+    AVSTLookAndFeel lookAndFeel;
+    AVSTAudioProcessor& processorRef;
 
     PresetBar presetBar;
     ComputerKeyboardBar keyboardBar;
@@ -82,5 +82,5 @@ private:
     MainContent content;
     juce::Viewport contentViewport;
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (ClaudeVSTAudioProcessorEditor)
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (AVSTAudioProcessorEditor)
 };

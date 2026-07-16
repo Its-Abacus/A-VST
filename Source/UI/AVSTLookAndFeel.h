@@ -7,10 +7,10 @@
 // stock metal-look dial), LED-style toggle buttons, and flat combo boxes -
 // aiming for the same visual language as Serum/Vital-style wavetable synths
 // rather than a generic plugin UI.
-class ClaudeVSTLookAndFeel : public juce::LookAndFeel_V4
+class AVSTLookAndFeel : public juce::LookAndFeel_V4
 {
 public:
-    ClaudeVSTLookAndFeel();
+    AVSTLookAndFeel();
 
     void drawRotarySlider (juce::Graphics&, int x, int y, int width, int height,
                             float sliderPosProportional, float rotaryStartAngle, float rotaryEndAngle,

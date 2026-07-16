@@ -7,7 +7,7 @@
 
 // A juce::Slider that can show a coloured ring when its bound parameter is
 // an active modulation-matrix destination - the simplified stand-in for
-// Serum's drag-to-assign mod rings (see ClaudeVSTLookAndFeel::drawRotarySlider,
+// Serum's drag-to-assign mod rings (see AVSTLookAndFeel::drawRotarySlider,
 // which checks isModTarget). Assignment is still done via the Source/
 // Destination combo boxes in the Mod Matrix panel, not by dragging onto the
 // knob itself - true drag-and-drop assignment is future work.

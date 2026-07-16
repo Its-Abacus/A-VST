@@ -2,7 +2,7 @@
 #include "PluginProcessor.h"
 #include "Parameters/ParameterIDs.h"
 
-// Covers ClaudeVSTAudioProcessor's user (custom) preset save/load path added
+// Covers AVSTAudioProcessor's user (custom) preset save/load path added
 // alongside the PresetBar dropdown+Save UI: presets saved to
 // getUserPresetsDirectory() must be selectable via the same program API used
 // for factory presets, restore the exact state that was saved, and be picked
@@ -20,14 +20,14 @@ public:
 
     void runTest() override
     {
-        const juce::String presetName = "__ClaudeVSTUnitTest_Preset__";
-        auto presetFile = ClaudeVSTAudioProcessor::getUserPresetsDirectory()
+        const juce::String presetName = "__AVSTUnitTest_Preset__";
+        auto presetFile = AVSTAudioProcessor::getUserPresetsDirectory()
                                .getChildFile (juce::File::createLegalFileName (presetName) + ".xml");
         presetFile.deleteFile();
 
         beginTest ("Saving a preset adds it to the program list and it round-trips");
         {
-            ClaudeVSTAudioProcessor processor;
+            AVSTAudioProcessor processor;
             processor.setPlayConfigDetails (0, 2, 44100.0, 512);
             processor.prepareToPlay (44100.0, 512);
 
@@ -59,7 +59,7 @@ public:
         {
             expect (presetFile.existsAsFile());
 
-            ClaudeVSTAudioProcessor freshProcessor;
+            AVSTAudioProcessor freshProcessor;
             freshProcessor.setPlayConfigDetails (0, 2, 44100.0, 512);
             freshProcessor.prepareToPlay (44100.0, 512);
 

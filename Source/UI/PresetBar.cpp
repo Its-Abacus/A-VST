@@ -1,8 +1,8 @@
 #include "PresetBar.h"
-#include "ClaudeVSTLookAndFeel.h"
+#include "AVSTLookAndFeel.h"
 #include "../Parameters/Presets.h"
 
-PresetBar::PresetBar (ClaudeVSTAudioProcessor& processorToUse)
+PresetBar::PresetBar (AVSTAudioProcessor& processorToUse)
     : processorRef (processorToUse)
 {
     addAndMakeVisible (presetBox);
@@ -130,7 +130,7 @@ void PresetBar::timerCallback()
 
 void PresetBar::paint (juce::Graphics& g)
 {
-    g.setColour (ClaudeVSTLookAndFeel::panelColour);
+    g.setColour (AVSTLookAndFeel::panelColour);
     g.fillRect (getLocalBounds());
 }
 

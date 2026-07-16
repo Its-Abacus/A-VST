@@ -14,7 +14,7 @@ public:
 
     void runTest() override
     {
-        ClaudeVSTAudioProcessor processor;
+        AVSTAudioProcessor processor;
 
         const double sampleRate = 44100.0;
         const int blockSize = 512;

@@ -12,7 +12,7 @@ public:
     {
         beginTest ("Randomizing changes the parameter state");
         {
-            ClaudeVSTAudioProcessor processor;
+            AVSTAudioProcessor processor;
             processor.setPlayConfigDetails (0, 2, 44100.0, 512);
             processor.prepareToPlay (44100.0, 512);
 
@@ -25,7 +25,7 @@ public:
 
         beginTest ("Randomized LFO shape never lands on the user's Custom shape");
         {
-            ClaudeVSTAudioProcessor processor;
+            AVSTAudioProcessor processor;
             processor.setPlayConfigDetails (0, 2, 44100.0, 512);
             processor.prepareToPlay (44100.0, 512);
 
@@ -56,7 +56,7 @@ public:
 
             for (int trial = 0; trial < numTrials; ++trial)
             {
-                ClaudeVSTAudioProcessor processor;
+                AVSTAudioProcessor processor;
                 processor.setPlayConfigDetails (0, 2, sampleRate, blockSize);
                 processor.prepareToPlay (sampleRate, blockSize);
                 processor.randomizeAllParameters();
