@@ -1,8 +1,8 @@
 # ClaudeVST
 
-A wavetable synth plugin for macOS, built with [JUCE](https://juce.com), aimed at cutting-edge EDM / bass / dubstep sound design rather than melodic or acoustic sounds — think aggressive wavetable morphing, wobbling filters, waveshaping distortion, and a UI that borrows Serum's layout without Serum's guts.
+A wavetable synth plugin built with [JUCE](https://juce.com), aimed at cutting-edge EDM / bass / dubstep sound design rather than melodic or acoustic sounds — think aggressive wavetable morphing, wobbling filters, waveshaping distortion, and a UI that borrows Serum's layout without Serum's guts.
 
-Ships as **AU**, **VST3**, and a standalone app. macOS only, for now.
+Ships as **AU** (macOS) and **VST3** + standalone app (macOS and Windows).
 
 ![ClaudeVST main UI](docs/screenshots/main-ui.png)
 
@@ -33,10 +33,19 @@ Ships as **AU**, **VST3**, and a standalone app. macOS only, for now.
 
 ## Requirements
 
-- macOS (Apple Silicon or Intel)
+**macOS** (Apple Silicon or Intel)
 - [CMake](https://cmake.org) 3.22+
 - Xcode Command Line Tools (`xcode-select --install`) — a full Xcode install isn't required
 - Git (for the JUCE submodule)
+
+**Windows**
+- [CMake](https://cmake.org) 3.22+
+- Visual Studio 2022 (Desktop development with C++ workload) or another MSVC toolchain
+- Git (for the JUCE submodule)
+
+`CMakeLists.txt` gates everything Apple-specific (the AU format, and the Objective-C++ language needed to build it) behind `if(APPLE)`, so on Windows it builds VST3 and the standalone app only — no AU, since Audio Units don't exist outside Apple platforms.
+
+> **Note:** this project is developed and tested on macOS. The Windows path builds with only portable JUCE APIs (no macOS-specific code anywhere in `Source/`) and the CMake configuration is written to support it, but it hasn't been built/run on an actual Windows machine — if you hit a snag there, please open an issue.
 
 ## Building
 
@@ -47,6 +56,8 @@ cmake -B build
 cmake --build build --config Release
 ```
 
+On Windows, pass a Visual Studio generator explicitly if CMake doesn't pick one by default, e.g. `cmake -B build -G "Visual Studio 17 2022"`.
+
 If you already cloned without `--recurse-submodules`, pull in JUCE afterward with:
 
 ```bash
@@ -55,11 +66,11 @@ git submodule update --init --recursive
 
 This builds JUCE 8.0.14 (pinned via the `JUCE` submodule) plus the plugin. Build artifacts land in:
 
-- `build/ClaudeVST_artefacts/Release/Standalone/ClaudeVST.app`
+- `build/ClaudeVST_artefacts/Release/Standalone/ClaudeVST.app` (`ClaudeVST.exe` on Windows)
 - `build/ClaudeVST_artefacts/Release/VST3/ClaudeVST.vst3`
-- `build/ClaudeVST_artefacts/Release/AU/ClaudeVST.component`
+- `build/ClaudeVST_artefacts/Release/AU/ClaudeVST.component` (macOS only)
 
-`COPY_PLUGIN_AFTER_BUILD` is enabled, so the VST3 and AU are also installed straight into `~/Library/Audio/Plug-Ins/` for any DAW to pick up on its next rescan.
+`COPY_PLUGIN_AFTER_BUILD` is enabled, so the VST3 (and AU, on macOS) are also installed straight into the OS's standard plugin folder (`~/Library/Audio/Plug-Ins/` on macOS, `%COMMONPROGRAMFILES%\VST3` on Windows) for any DAW to pick up on its next rescan.
 
 ### Running the tests
 
@@ -68,7 +79,7 @@ cmake --build build --config Release --target ClaudeVSTTests
 ./build/Tests/ClaudeVSTTests_artefacts/Release/ClaudeVSTTests
 ```
 
-### Validating the AU
+### Validating the AU (macOS only)
 
 ```bash
 auval -v aumu Wtb1 Cvst

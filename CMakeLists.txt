@@ -1,17 +1,31 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(ClaudeVST VERSION 0.1.0 LANGUAGES C CXX OBJC OBJCXX)
+# OBJC/OBJCXX are only needed for the AU wrapper, and AU only builds on
+# Apple platforms in the first place - requesting those languages on
+# Windows would make this project() call itself fail (MSVC has no
+# Objective-C++ compiler), so both are gated behind APPLE.
+if(APPLE)
+    project(ClaudeVST VERSION 0.1.0 LANGUAGES C CXX OBJC OBJCXX)
+else()
+    project(ClaudeVST VERSION 0.1.0 LANGUAGES C CXX)
+endif()
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_subdirectory(JUCE)
 
+if(APPLE)
+    set(CLAUDEVST_FORMATS AU VST3 Standalone)
+else()
+    set(CLAUDEVST_FORMATS VST3 Standalone)
+endif()
+
 juce_add_plugin(ClaudeVST
     COMPANY_NAME "ClaudeVST"
     PLUGIN_MANUFACTURER_CODE Cvst
     PLUGIN_CODE Wtb1
-    FORMATS AU VST3 Standalone
+    FORMATS ${CLAUDEVST_FORMATS}
     PRODUCT_NAME "ClaudeVST"
     IS_SYNTH TRUE
     NEEDS_MIDI_INPUT TRUE
