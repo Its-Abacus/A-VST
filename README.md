@@ -4,7 +4,7 @@ A wavetable synth plugin for macOS, built with [JUCE](https://juce.com), aimed a
 
 Ships as **AU**, **VST3**, and a standalone app. macOS only, for now.
 
-<!-- ![ClaudeVST main UI](docs/screenshots/main-ui.png) -->
+![ClaudeVST main UI](docs/screenshots/main-ui.png)
 
 ## Features
 
@@ -78,8 +78,6 @@ auval -v aumu Wtb1 Cvst
 
 ### The interface
 
-<!-- ![Effects sidebar and main content](docs/screenshots/full-layout.png) -->
-
 The left sidebar holds the effects rack (Distortion, Chorus, Delay, Reverb, Bitcrush); the main area holds two oscillator panels, the filter, the amp envelope, both LFOs, the mod envelope, macros, and the mod matrix. Every panel has a live display above its controls (wavetable shape, envelope curve, LFO shape, or filter response) that updates in real time as you turn knobs.
 
 ### Playing notes
@@ -101,7 +99,7 @@ Click directly on an oscillator's wavetable display to pick its base wave from a
 
 ### Modulation & custom LFO shapes
 
-<!-- ![Drawing a custom LFO shape](docs/screenshots/custom-lfo.png) -->
+![Drawing a custom LFO shape](docs/screenshots/custom-lfo.png)
 
 Set an LFO's **Shape** dropdown to **Custom**, then click-and-drag directly on that LFO's display to paint a one-cycle waveform by hand. Double-click to reset it back to a plain sine. The shape is shared by anything modulated by that LFO, and is saved with your project and with any preset you save.
 
@@ -109,7 +107,7 @@ Route modulation via the four mod slots: pick a **Source** (LFO 1/2, Mod Envelop
 
 ### Presets
 
-<!-- ![Preset browser dropdown](docs/screenshots/preset-dropdown.png) -->
+![Preset browser dropdown](docs/screenshots/preset-dropdown.png)
 
 The preset bar's dropdown groups everything by category (Bass, Lead, Pad, Pluck, Synth, FX), with your own saved presets listed separately at the bottom under "User". Use `<` / `>` to step through presets, **Save** to name and store the current patch to disk (`~/Library/ClaudeVST/Presets/`), and **Rand** to roll a completely fresh random patch — oscillators, filter, envelopes, LFOs, mod routing, and effects all get randomized at once, with a few light guardrails so results stay generally usable (oscillator levels stay audible, effects aren't all switched on simultaneously, LFOs never land on your drawn Custom shape by chance).
 
